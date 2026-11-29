@@ -1,17 +1,23 @@
+
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { supabaseAdmin } from "../../lib/supabase-admin";
 
 type Props = {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; status?: string }>;
 };
 
 async function LaporanContent({ searchParams }: Props) {
   await connection();
 
-  const { q } = await searchParams;
+  const { q, status } = await searchParams;
   const kataKunci = q?.trim() ?? "";
+
+  const daftarStatus = ["baru", "diproses", "selesai"];
+  const statusFilter = daftarStatus.includes(status ?? "")
+    ? status ?? ""
+    : "";
 
   const { data: laporan, error } = await supabaseAdmin
     .from("laporan")
@@ -42,7 +48,13 @@ async function LaporanContent({ searchParams }: Props) {
     const kode = item.kode.toLowerCase();
     const pencarian = kataKunci.toLowerCase();
 
-    return judul.includes(pencarian) || kode.includes(pencarian);
+    const cocokPencarian =
+      judul.includes(pencarian) || kode.includes(pencarian);
+
+    const cocokStatus =
+      statusFilter === "" || item.status === statusFilter;
+
+    return cocokPencarian && cocokStatus;
   });
 
   return (
@@ -77,6 +89,17 @@ async function LaporanContent({ searchParams }: Props) {
             className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-gray-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           />
 
+          <select
+            name="status"
+            defaultValue={statusFilter}
+            className="rounded-xl border border-blue-200 bg-white px-4 py-3 text-gray-800 outline-none focus:border-blue-500"
+          >
+            <option value="">Semua Status</option>
+            <option value="baru">Baru</option>
+            <option value="diproses">Diproses</option>
+            <option value="selesai">Selesai</option>
+          </select>
+
           <button
             type="submit"
             className="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
@@ -84,7 +107,7 @@ async function LaporanContent({ searchParams }: Props) {
             Cari
           </button>
 
-          {kataKunci && (
+          {(kataKunci || statusFilter) && (
             <Link
               href="/laporan"
               className="rounded-xl border border-blue-200 bg-white px-6 py-3 text-center font-semibold text-blue-700 hover:bg-blue-50"
@@ -95,8 +118,8 @@ async function LaporanContent({ searchParams }: Props) {
         </form>
 
         <p className="mt-5 text-sm text-gray-600">
-          {kataKunci
-            ? `Ditemukan ${hasilPencarian.length} laporan untuk "${kataKunci}".`
+          {kataKunci || statusFilter
+            ? `Ditemukan ${hasilPencarian.length} laporan.`
             : `Total laporan: ${hasilPencarian.length}`}
         </p>
 
@@ -154,9 +177,7 @@ async function LaporanContent({ searchParams }: Props) {
             })
           ) : (
             <p className="rounded-xl bg-white p-6 text-gray-600 shadow-sm">
-              {kataKunci
-                ? "Laporan yang kamu cari tidak ditemukan."
-                : "Belum ada laporan kerusakan."}
+              Tidak ada laporan yang sesuai dengan pencarian atau filter.
             </p>
           )}
         </div>
