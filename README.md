@@ -1,3 +1,4 @@
+
 # LaporKu
 
 ## 1. Deskripsi Aplikasi
@@ -69,11 +70,11 @@ Isi dengan variabel berikut:
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 SUPABASE_SECRET_KEY=
-ADMIN_PASSWORD=
+ADMIN_PASSWORD=12345678
 SESSION_SECRET=
 ```
 
-Isi setiap variabel menggunakan konfigurasi milik project Supabase dan pengaturan admin.
+Isi konfigurasi Supabase sesuai project yang digunakan.
 
 Jangan membagikan isi `.env.local` atau mengunggahnya ke GitHub.
 
@@ -97,14 +98,41 @@ Untuk membuat versi production:
 npm run build
 ```
 
-## 8. Keamanan Aplikasi
+## 8. Login Admin
+
+Admin dapat masuk ke halaman pengelolaan laporan melalui halaman berikut:
+
+**Alamat Login:** `/login`
+
+**Informasi Login Admin:**
+
+- Username: Tidak menggunakan username.
+- Password: `12345678`
+
+Langkah login admin:
+
+1. Buka halaman login LaporKu.
+2. Masukkan password admin.
+3. Klik tombol Login.
+4. Setelah berhasil, admin akan diarahkan ke dashboard pengelolaan laporan.
+
+Fitur yang dapat digunakan admin:
+
+- Melihat dan mengelola laporan masuk.
+- Mengubah status laporan.
+- Memberikan tanggapan kepada pelapor.
+- Menambah dan menghapus kategori laporan.
+- Logout dari dashboard admin.
+
+## 9. Keamanan Aplikasi
 
 - Menggunakan Row Level Security (RLS) pada database.
 - Menggunakan Supabase Secret Key melalui kode server.
 - Melindungi halaman admin menggunakan sesi.
 - Memvalidasi data laporan sebelum disimpan.
 - Membatasi dukungan agar satu pengunjung tidak memberikan dukungan berulang pada laporan yang sama.
+- Menyimpan konfigurasi rahasia dalam environment variable.
 
-## 9. Deployment
+## 10. Deployment
 
 Aplikasi dapat di-deploy menggunakan Vercel dengan menghubungkan repository GitHub dan mengatur environment variables pada pengaturan proyek Vercel.
