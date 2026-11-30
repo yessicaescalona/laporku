@@ -6,6 +6,7 @@ import { supabaseAdmin } from "../../lib/supabase-admin";
 import { pastikanAdmin } from "../../lib/sesi";
 import { logoutAdmin } from "../login/actions";
 import { ubahStatus } from "./actions";
+import TombolHapus from "./TombolHapus";
 
 async function AdminContent() {
   await connection();
@@ -97,7 +98,7 @@ async function AdminContent() {
                 Daftar Laporan
               </h2>
               <p className="mt-1 text-sm text-gray-500">
-                Kelola status dan tanggapan laporan kerusakan.
+                Kelola status, tanggapan, dan penghapusan laporan kerusakan.
               </p>
             </div>
 
@@ -219,6 +220,8 @@ async function AdminContent() {
                         </button>
                       </form>
                     )}
+
+                    <TombolHapus kode={item.kode} />
                   </article>
                 );
               })}

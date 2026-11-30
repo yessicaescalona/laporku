@@ -67,3 +67,43 @@ export async function ubahStatus(formData: FormData) {
 
   redirect("/admin?pesan=berhasil");
 }
+
+export async function hapusLaporan(formData: FormData) {
+  const adminAktif = await pastikanAdmin();
+
+  if (!adminAktif) {
+    redirect("/login");
+  }
+
+  const kode = String(formData.get("kode") ?? "").trim();
+
+  if (!/^LP-\d{4,}$/.test(kode)) {
+    redirect("/admin?pesan=gagal");
+  }
+
+  const { data: laporan, error } = await supabaseAdmin
+    .from("laporan")
+    .select("id")
+    .eq("kode", kode)
+    .maybeSingle();
+
+  if (error || !laporan) {
+    redirect("/admin?pesan=gagal");
+  }
+
+  const { error: errorHapus } = await supabaseAdmin
+    .from("laporan")
+    .delete()
+    .eq("id", laporan.id);
+
+  if (errorHapus) {
+    redirect("/admin?pesan=gagal");
+  }
+
+  revalidatePath("/admin");
+  revalidatePath("/laporan");
+  revalidatePath("/lacak");
+  revalidatePath(`/laporan/${kode}`);
+
+  redirect("/admin?pesan=dihapus");
+}
