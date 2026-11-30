@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 export default function Home() {
@@ -14,6 +15,9 @@ export default function Home() {
           </Link>
           <Link href="/laporan" className="transition hover:text-blue-700">
             Laporan
+          </Link>
+          <Link href="/lacak" className="transition hover:text-blue-700">
+            Lacak Laporan
           </Link>
           <Link href="/login" className="transition hover:text-blue-700">
             Login Petugas
@@ -35,12 +39,21 @@ export default function Home() {
           Pantau perkembangan laporanmu dengan mudah dan praktis.
         </p>
 
-        <Link
-          href="/lapor"
-          className="inline-block rounded-xl bg-blue-600 px-8 py-3 font-semibold text-white transition hover:bg-blue-700"
-        >
-          Buat Laporan
-        </Link>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link
+            href="/lapor"
+            className="inline-block rounded-xl bg-blue-600 px-8 py-3 font-semibold text-white transition hover:bg-blue-700"
+          >
+            Buat Laporan
+          </Link>
+
+          <Link
+            href="/lacak"
+            className="inline-block rounded-xl border border-blue-600 bg-white px-8 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
+          >
+            Lacak Laporan
+          </Link>
+        </div>
       </section>
 
       <section className="mx-auto grid max-w-5xl gap-6 px-6 pb-16 md:grid-cols-3">
